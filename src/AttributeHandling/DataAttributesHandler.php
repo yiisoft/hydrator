@@ -28,10 +28,8 @@ final class DataAttributesHandler
     /**
      * Handle data attributes.
      *
-     * @param ReflectionClass $reflectionClass Reflection of class to attributes handle.
+     * @param ReflectionClass<object> $reflectionClass Reflection of class to attributes handle.
      * @param DataInterface $data Current data object ({@see DataInterface}).
-     *
-     * @psalm-param ReflectionAttribute<DataAttributeInterface>[] $reflectionAttributes
      */
     public function handle(ReflectionClass $reflectionClass, DataInterface $data): DataInterface
     {

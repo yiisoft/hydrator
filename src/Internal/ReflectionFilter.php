@@ -17,6 +17,8 @@ use function in_array;
 final class ReflectionFilter
 {
     /**
+     * @param ReflectionClass<object> $reflectionClass
+     * @param string[] $propertyNamesToFilter
      * @return array<string, ReflectionProperty>
      */
     public static function filterProperties(

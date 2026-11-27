@@ -20,7 +20,7 @@ final class ParameterAttributeResolveContext
      * @param ReflectionParameter|ReflectionProperty $parameter Resolved parameter or property reflection.
      * @param Result $resolveResult The resolved value object.
      * @param DataInterface $data Data to be used for resolving.
-     * @param ?HydratorInterface Hydrator instance.
+     * @param HydratorInterface|null $hydrator Hydrator instance.
      */
     public function __construct(
         private ReflectionParameter|ReflectionProperty $parameter,

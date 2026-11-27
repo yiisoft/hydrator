@@ -61,7 +61,6 @@ final class DiResolver implements ParameterAttributeResolverInterface
             }
         } elseif ($type instanceof ReflectionUnionType) {
             foreach ($type->getTypes() as $type) {
-                /** @psalm-suppress RedundantConditionGivenDocblockType Needed for PHP less than 8.2 */
                 if ($type instanceof ReflectionNamedType && !$type->isBuiltin()) {
                     try {
                         return Result::success(

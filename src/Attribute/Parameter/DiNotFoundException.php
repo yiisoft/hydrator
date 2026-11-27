@@ -21,9 +21,6 @@ final class DiNotFoundException extends RuntimeException implements NotFoundExce
      */
     public function __construct(ReflectionParameter|ReflectionProperty $reflection, ?Throwable $previous = null)
     {
-        /**
-         * @psalm-suppress PossiblyNullReference $reflection->getDeclaringClass() always returns not null in this case.
-         */
         $className = $reflection->getDeclaringClass()->getName();
 
         if ($reflection instanceof ReflectionParameter) {

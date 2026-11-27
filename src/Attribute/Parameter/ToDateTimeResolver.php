@@ -19,14 +19,14 @@ use function is_int;
 use function is_string;
 
 /**
- * @psalm-import-type IntlDateFormatterFormat from ToDateTime
+ * @phpstan-import-type IntlDateFormatterFormat from ToDateTime
  */
 final class ToDateTimeResolver implements ParameterAttributeResolverInterface
 {
     /**
-     * @psalm-param IntlDateFormatterFormat $dateType
-     * @psalm-param IntlDateFormatterFormat $timeType
-     * @psalm-param non-empty-string|null $timeZone
+     * @param IntlDateFormatterFormat $dateType
+     * @param IntlDateFormatterFormat $timeType
+     * @param non-empty-string|null $timeZone
      */
     public function __construct(
         private readonly ?string $format = null,
@@ -86,7 +86,7 @@ final class ToDateTimeResolver implements ParameterAttributeResolverInterface
     }
 
     /**
-     * @psalm-param non-empty-string $resolvedValue
+     * @param non-empty-string $resolvedValue
      */
     private function parseWithPhpFormat(
         string $resolvedValue,
@@ -115,9 +115,9 @@ final class ToDateTimeResolver implements ParameterAttributeResolverInterface
     }
 
     /**
-     * @psalm-param non-empty-string $resolvedValue
-     * @psalm-param IntlDateFormatterFormat $dateType
-     * @psalm-param IntlDateFormatterFormat $timeType
+     * @param non-empty-string $resolvedValue
+     * @param IntlDateFormatterFormat $dateType
+     * @param IntlDateFormatterFormat $timeType
      */
     private function parseWithIntlFormat(
         string $resolvedValue,
@@ -176,9 +176,6 @@ final class ToDateTimeResolver implements ParameterAttributeResolverInterface
 
         if ($type instanceof ReflectionUnionType) {
             $hasMutable = false;
-            /**
-             * @psalm-suppress RedundantConditionGivenDocblockType Need for PHP 8.1
-             */
             foreach ($type->getTypes() as $subType) {
                 if ($subType instanceof ReflectionNamedType) {
                     switch ($subType->getName()) {

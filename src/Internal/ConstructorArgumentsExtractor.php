@@ -24,7 +24,7 @@ final class ConstructorArgumentsExtractor
     ) {}
 
     /**
-     * @psalm-return array{0:list<string>,1:array<string,mixed>}
+     * @return array{0: list<string>, 1: array<string, mixed>}
      */
     public function extract(?ReflectionMethod $constructor, DataInterface $data): array
     {

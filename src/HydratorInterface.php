@@ -16,7 +16,7 @@ interface HydratorInterface
      * Hydrates an object with data.
      *
      * @param object $object Object to hydrate.
-     * @param array|DataInterface $data Data to hydrate an object with.
+     * @param mixed[]|DataInterface $data Data to hydrate an object with.
      *
      * @throws NonInstantiableException
      */
@@ -25,16 +25,13 @@ interface HydratorInterface
     /**
      * Creates an object and hydrates it with data.
      *
-     * @param string $class The class name to create.
-     * @param array|DataInterface $data Data to hydrate an object with.
+     * @template T of object
+     * @param class-string<T> $class The class name to create.
+     * @param mixed[]|DataInterface $data Data to hydrate an object with.
      *
      * @throws EnumException If the class is an enum.
      * @throws NonInstantiableException
-     * @return object Created and hydrated object.
-     *
-     * @psalm-template T as object
-     * @psalm-param class-string<T> $class
-     * @psalm-return T
+     * @return T Created and hydrated object.
      */
     public function create(string $class, array|DataInterface $data = []): object;
 }

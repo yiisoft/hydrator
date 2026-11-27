@@ -77,7 +77,7 @@ final class EnumTypeCaster implements TypeCasterInterface
     }
 
     /**
-     * @psalm-assert-if-true class-string<UnitEnum> $class
+     * @phpstan-assert-if-true class-string<UnitEnum> $class
      */
     private function isEnum(string $class): bool
     {
@@ -85,8 +85,8 @@ final class EnumTypeCaster implements TypeCasterInterface
     }
 
     /**
-     * @psalm-param class-string<UnitEnum> $class
-     * @psalm-assert-if-true class-string<BackedEnum> $class
+     * @param class-string<UnitEnum> $class
+     * @phpstan-assert-if-true class-string<BackedEnum> $class
      */
     private function isBackedEnum(string $class): bool
     {
@@ -94,7 +94,7 @@ final class EnumTypeCaster implements TypeCasterInterface
     }
 
     /**
-     * @psalm-param class-string<BackedEnum> $class
+     * @param class-string<BackedEnum> $class
      */
     private function isStringEnum(string $class): bool
     {

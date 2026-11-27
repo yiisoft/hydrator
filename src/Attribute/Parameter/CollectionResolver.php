@@ -51,7 +51,8 @@ final class CollectionResolver implements ParameterAttributeResolverInterface
     }
 
     /**
-     * @psalm-param class-string $className
+     * @param iterable<mixed> $resolvedValue
+     * @param class-string $className
      * @return object[]
      */
     private function createCollectionOfObjects(
@@ -75,7 +76,8 @@ final class CollectionResolver implements ParameterAttributeResolverInterface
     }
 
     /**
-     * @psalm-param class-string<BackedEnum> $className
+     * @param iterable<mixed> $resolvedValue
+     * @param class-string<BackedEnum> $className
      * @return BackedEnum[]
      */
     private function createCollectionOfBackedEnums(iterable $resolvedValue, string $className): array
@@ -99,7 +101,7 @@ final class CollectionResolver implements ParameterAttributeResolverInterface
     }
 
     /**
-     * @psalm-param class-string<BackedEnum> $className
+     * @param class-string<BackedEnum> $className
      */
     private function isStringBackedEnum(string $className): bool
     {

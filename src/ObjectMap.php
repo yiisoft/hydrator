@@ -9,14 +9,13 @@ use function array_key_exists;
 /**
  * Provides a mapping of object property names to keys in the data array.
  *
- * @psalm-import-type MapType from ArrayData
+ * @phpstan-import-type MapType from ArrayData
  */
 final class ObjectMap
 {
     /**
-     * @param array $map Object property names mapped to keys in the data array that hydrator will use when hydrating
+     * @param MapType $map Object property names mapped to keys in the data array that hydrator will use when hydrating
      *  an object.
-     * @psalm-param MapType $map
      */
     public function __construct(
         public readonly array $map,
@@ -25,7 +24,7 @@ final class ObjectMap
     /**
      * Returns a path for a given property name or null if mapping dosen't exist.
      *
-     * @psalm-return string|list<string>|ObjectMap|null
+     * @return string|list<string>|ObjectMap|null
      */
     public function getPath(string $name): string|array|self|null
     {
@@ -35,8 +34,7 @@ final class ObjectMap
     /**
      * Returns a list of property names for which mapping is set.
      *
-     * @return string[] List of property names.
-     * @psalm-return list<string>
+     * @return list<string> List of property names.
      */
     public function getNames(): array
     {

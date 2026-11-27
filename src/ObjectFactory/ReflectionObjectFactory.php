@@ -17,6 +17,7 @@ use function count;
 final class ReflectionObjectFactory implements ObjectFactoryInterface
 {
     /**
+     * @param mixed[] $constructorArguments
      * @throws AbstractClassException
      * @throws NonPublicConstructorException
      * @throws WrongConstructorArgumentsCountException

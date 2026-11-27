@@ -13,6 +13,9 @@ use function sprintf;
  */
 final class EnumException extends NonInstantiableException
 {
+    /**
+     * @param ReflectionClass<object> $reflectionClass
+     */
     public function __construct(ReflectionClass $reflectionClass)
     {
         parent::__construct(

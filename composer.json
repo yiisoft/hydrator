@@ -34,12 +34,12 @@
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.9.1",
         "friendsofphp/php-cs-fixer": "^3.92",
+        "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^10.5.48",
         "rector/rector": "^2.6.7",
         "shipmonk/composer-dependency-analyser": "^1.8",
         "spatie/phpunit-watcher": "^1.24",
         "symfony/polyfill-mbstring": "^1.31",
-        "vimeo/psalm": "^6.19.0",
         "yiisoft/code-style": "^1.1",
         "yiisoft/di": "^1.4",
         "yiisoft/dummy-provider": "^1.1.0",
@@ -83,7 +83,7 @@
     "scripts": {
         "cs-fix": "php-cs-fixer fix",
         "dependency-analyser": "composer-dependency-analyser",
-        "psalm": "psalm --no-cache",
+        "phpstan": "phpstan",
         "rector": "rector",
         "test": "phpunit --testdox --no-interaction",
         "test-watch": "phpunit-watcher watch"

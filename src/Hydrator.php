@@ -70,6 +70,9 @@ final class Hydrator implements HydratorInterface
         );
     }
 
+    /**
+     * @param mixed[]|DataInterface $data Data to hydrate an object with.
+     */
     public function hydrate(object $object, array|DataInterface $data = []): void
     {
         if (is_array($data)) {
@@ -89,7 +92,10 @@ final class Hydrator implements HydratorInterface
     }
 
     /**
-     * @psalm-suppress InvalidReturnType, InvalidReturnStatement See https://github.com/vimeo/psalm/issues/12026
+     * @template T of object
+     * @param class-string<T> $class The class name to create.
+     * @param mixed[]|DataInterface $data Data to hydrate an object with.
+     * @return T Created and hydrated object.
      */
     public function create(string $class, array|DataInterface $data = []): object
     {
@@ -128,6 +134,7 @@ final class Hydrator implements HydratorInterface
     }
 
     /**
+     * @param ReflectionClass<object> $reflectionClass
      * @param array<string, ReflectionProperty> $reflectionProperties
      */
     private function hydrateInternal(
@@ -164,9 +171,6 @@ final class Hydrator implements HydratorInterface
         }
     }
 
-    /**
-     * @psalm-suppress UndefinedMethod
-     */
     private function setPropertyValue(object $object, ReflectionProperty $property, mixed $value): void
     {
         PHP_VERSION_ID >= 80400
@@ -175,7 +179,7 @@ final class Hydrator implements HydratorInterface
     }
 
     /**
-     * @psalm-suppress UndefinedMethod
+     * @param ReflectionClass<object> $class
      */
     private function preparePropertyToSetValue(
         ReflectionClass $class,
