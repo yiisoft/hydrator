@@ -48,7 +48,6 @@ final class NullTypeCaster implements TypeCasterInterface
         }
 
         if ($type instanceof ReflectionUnionType) {
-            /** @psalm-suppress RedundantConditionGivenDocblockType Needed for PHP less than 8.2 */
             foreach ($type->getTypes() as $subtype) {
                 if ($subtype instanceof ReflectionNamedType && $type->allowsNull()) {
                     return true;

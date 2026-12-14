@@ -2,6 +2,7 @@
 
 ## 1.6.4 under development
 
+- Chg #141: Replace Psalm with PHPStan (@dyaskur)
 - Chg #131: Deprecate the `..` range syntax in the `characters` parameter of `Trim`, `LeftTrim` and `RightTrim`
   attributes (@vjik)
 - Enh #131: Add `multibyte` and `encoding` parameters to `Trim`, `LeftTrim`, `RightTrim` and `ToArrayOfStrings`

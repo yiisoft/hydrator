@@ -48,12 +48,18 @@ final class HydratorTypeCaster implements TypeCasterInterface
         return Result::fail();
     }
 
+    /**
+     * @param mixed[] $value
+     */
     private function castInternal(array $value, ReflectionNamedType $type, HydratorInterface $hydrator): Result
     {
         if ($type->isBuiltin()) {
             return Result::fail();
         }
 
+        /**
+         * @var class-string $class
+         */
         $class = $type->getName();
 
         try {

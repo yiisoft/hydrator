@@ -1,0 +1,13 @@
+parameters:
+    level: max
+    paths:
+        - src
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # ReflectionProperty::setRawValue() and isPrivateSet() exist since PHP 8.4 only and
+        # are called behind PHP_VERSION_ID guards. On PHP < 8.4, where this package still
+        # runs and the analysis matrix includes, PHPStan reports them as undefined methods.
+        -
+            message: '#Call to an undefined method ReflectionProperty::(setRawValue|isPrivateSet)\(\)#'
+            path: src/Hydrator.php
+    reportUnmatchedIgnoredErrors: false

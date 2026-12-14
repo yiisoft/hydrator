@@ -13,19 +13,19 @@ use function strlen;
 /**
  * Holds data to hydrate an object from and a map to use when populating an object.
  *
- * @psalm-type MapType=array<string,string|list<string>|ObjectMap>
+ * @phpstan-type MapType=array<string,string|list<string>|ObjectMap>
  */
 final class ArrayData implements DataInterface
 {
     private readonly ObjectMap $objectMap;
 
     /**
-     * @param array $data Data to hydrate object from.
+     * @param mixed[] $data Data to hydrate object from.
      * @param array|ObjectMap $map Object property names mapped to keys in the data array that hydrator will use when
      * hydrating an object.
      * @param bool $strict Whether to hydrate properties from the map only.
      *
-     * @psalm-param ObjectMap|MapType $map
+     * @param ObjectMap|MapType $map
      */
     public function __construct(
         private readonly array $data = [],
@@ -51,6 +51,8 @@ final class ArrayData implements DataInterface
 
     /**
      * Get an array given a map as resolved result.
+     *
+     * @param mixed[] $data
      */
     private function getValueByObjectMap(array $data, ObjectMap $objectMap): Result
     {
@@ -70,6 +72,7 @@ final class ArrayData implements DataInterface
     /**
      * Get value from an array given a path.
      *
+     * @param mixed[] $data Array to get value from.
      * @param string|string[] $path Path to the value.
      *
      * @see StringHelper::parsePath()
@@ -98,7 +101,7 @@ final class ArrayData implements DataInterface
     /**
      * Get value from an array given a key.
      *
-     * @param array $data Array to get value from.
+     * @param mixed[] $data Array to get value from.
      * @param string $pathKey Key to get value for.
      *
      * @return Result The result object.
