@@ -17,12 +17,11 @@ interface ObjectFactoryInterface
      *
      * Callers must not pass enums to this method, so implementations aren't required to handle them.
      *
-     * @throws NonInstantiableException
-     *
-     * @phpstan-template T of object
+     * @template T of object
      * @param ReflectionClass<T> $reflectionClass
      * @param mixed[] $constructorArguments
      * @return T
+     * @throws NonInstantiableException
      */
     public function create(ReflectionClass $reflectionClass, array $constructorArguments): object;
 }

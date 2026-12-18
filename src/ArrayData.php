@@ -21,11 +21,9 @@ final class ArrayData implements DataInterface
 
     /**
      * @param mixed[] $data Data to hydrate object from.
-     * @param array|ObjectMap $map Object property names mapped to keys in the data array that hydrator will use when
-     * hydrating an object.
+     * @param ObjectMap|MapType $map Object property names mapped to keys in the data array that hydrator will use
+     * when hydrating an object.
      * @param bool $strict Whether to hydrate properties from the map only.
-     *
-     * @param ObjectMap|MapType $map
      */
     public function __construct(
         private readonly array $data = [],

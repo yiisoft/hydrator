@@ -175,10 +175,13 @@ final class TrimCharacters
     private static function supportsCodePointFunctions(string $encoding): bool
     {
         try {
-            return mb_chr(0x2E, $encoding) !== false;
+            /** @phpstan-ignore function.resultUnused (Probes the encoding: an unsupported one throws ValueError.) */
+            mb_chr(0x2E, $encoding);
         } catch (ValueError) {
             return false;
         }
+
+        return true;
     }
 
     /**
