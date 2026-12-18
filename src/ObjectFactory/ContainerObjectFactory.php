@@ -19,12 +19,12 @@ final class ContainerObjectFactory implements ObjectFactoryInterface
     ) {}
 
     /**
+     * @template T of object
+     * @param ReflectionClass<T> $reflectionClass
+     * @param mixed[] $constructorArguments
+     * @return T
      * @throws ContainerExceptionInterface
      * @throws ReflectionException
-     *
-     * @psalm-template T of object
-     * @psalm-param ReflectionClass<T> $reflectionClass
-     * @psalm-return T
      */
     public function create(ReflectionClass $reflectionClass, array $constructorArguments): object
     {

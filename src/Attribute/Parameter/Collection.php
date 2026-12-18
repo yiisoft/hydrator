@@ -14,7 +14,7 @@ use Attribute;
 final class Collection implements ParameterAttributeInterface
 {
     /**
-     * @psalm-param class-string $className
+     * @param class-string $className
      */
     public function __construct(
         public readonly string $className,

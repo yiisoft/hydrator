@@ -48,6 +48,9 @@ final class HydratorTypeCaster implements TypeCasterInterface
         return Result::fail();
     }
 
+    /**
+     * @param mixed[] $value
+     */
     private function castInternal(array $value, ReflectionNamedType $type, HydratorInterface $hydrator): Result
     {
         if ($type->isBuiltin()) {
@@ -57,6 +60,7 @@ final class HydratorTypeCaster implements TypeCasterInterface
         $class = $type->getName();
 
         try {
+            /** @phpstan-ignore argument.type, argument.templateType (A missing class is caught below) */
             $object = $hydrator->create($class, $value);
         } catch (NonInstantiableException) {
             return Result::fail();
