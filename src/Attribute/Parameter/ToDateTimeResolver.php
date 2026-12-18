@@ -176,8 +176,6 @@ final class ToDateTimeResolver implements ParameterAttributeResolverInterface
 
         if ($type instanceof ReflectionUnionType) {
             $hasMutable = false;
-            /**
-             */
             foreach ($type->getTypes() as $subType) {
                 if ($subType instanceof ReflectionNamedType) {
                     switch ($subType->getName()) {
