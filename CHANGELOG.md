@@ -2,6 +2,7 @@
 
 ## 1.6.4 under development
 
+- Enh #142: Add PHP 8.6 support (@dyaskur)
 - Chg #141: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Chg #131: Deprecate the `..` range syntax in the `characters` parameter of `Trim`, `LeftTrim` and `RightTrim`
   attributes (@vjik)
