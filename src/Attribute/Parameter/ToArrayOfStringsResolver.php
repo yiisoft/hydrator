@@ -51,13 +51,11 @@ final class ToArrayOfStringsResolver implements ParameterAttributeResolverInterf
         } else {
             $value = $this->castValueToString($resolvedValue);
             /**
-             * We assume valid regular expression is used here, so `preg_split()` always returns an array
-             * of strings. When it fails to do so, the value is treated as a single non-split string.
-             *
-             * @var list<string> $array
+             * @var list<string> $array We assume valid regular expression is used here, so `preg_split()` always returns
+             * an array of strings.
              */
             $array = $attribute->splitResolvedValue
-                ? preg_split('~' . $attribute->separator . '~u', $value) ?: [$value]
+                ? preg_split('~' . $attribute->separator . '~u', $value)
                 : [$value];
         }
 

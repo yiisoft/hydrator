@@ -91,12 +91,6 @@ final class Hydrator implements HydratorInterface
         );
     }
 
-    /**
-     * @phpstan-template T of object
-     * @param class-string<T> $class The class name to create.
-     * @param mixed[]|DataInterface $data Data to hydrate an object with.
-     * @return T Created and hydrated object.
-     */
     public function create(string $class, array|DataInterface $data = []): object
     {
         if (!class_exists($class)) {
@@ -174,7 +168,7 @@ final class Hydrator implements HydratorInterface
     private function setPropertyValue(object $object, ReflectionProperty $property, mixed $value): void
     {
         PHP_VERSION_ID >= 80400
-            ? $property->setRawValue($object, $value)
+            ? $property->setRawValue($object, $value) // @phpstan-ignore method.notFound (PHP 8.4+)
             : $property->setValue($object, $value);
     }
 
@@ -187,7 +181,7 @@ final class Hydrator implements HydratorInterface
     ): ReflectionProperty {
         if (
             (PHP_VERSION_ID < 80400 && $property->isReadOnly())
-            || (PHP_VERSION_ID >= 80400 && $property->isPrivateSet())
+            || (PHP_VERSION_ID >= 80400 && $property->isPrivateSet()) // @phpstan-ignore method.notFound (PHP 8.4+)
         ) {
             $declaringClass = $property->getDeclaringClass();
             return $declaringClass->getName() === $class->getName()

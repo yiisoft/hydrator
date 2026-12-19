@@ -14,9 +14,8 @@ use function array_key_exists;
 final class ObjectMap
 {
     /**
-     * @param array $map Object property names mapped to keys in the data array that hydrator will use when hydrating
+     * @param MapType $map Object property names mapped to keys in the data array that hydrator will use when hydrating
      *  an object.
-     * @param MapType $map
      */
     public function __construct(
         public readonly array $map,
@@ -35,8 +34,7 @@ final class ObjectMap
     /**
      * Returns a list of property names for which mapping is set.
      *
-     * @return string[] List of property names.
-     * @return list<string>
+     * @return list<string> List of property names.
      */
     public function getNames(): array
     {

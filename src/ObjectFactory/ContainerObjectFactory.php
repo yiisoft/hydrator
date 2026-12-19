@@ -19,13 +19,12 @@ final class ContainerObjectFactory implements ObjectFactoryInterface
     ) {}
 
     /**
-     * @throws ContainerExceptionInterface
-     * @throws ReflectionException
-     *
-     * @phpstan-template T of object
+     * @template T of object
      * @param ReflectionClass<T> $reflectionClass
      * @param mixed[] $constructorArguments
      * @return T
+     * @throws ContainerExceptionInterface
+     * @throws ReflectionException
      */
     public function create(ReflectionClass $reflectionClass, array $constructorArguments): object
     {

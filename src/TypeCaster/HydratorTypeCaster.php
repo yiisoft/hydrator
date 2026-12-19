@@ -63,6 +63,7 @@ final class HydratorTypeCaster implements TypeCasterInterface
         $class = $type->getName();
 
         try {
+            /** @phpstan-ignore argument.type, argument.templateType (A missing class is caught below) */
             $object = $hydrator->create($class, $value);
         } catch (NonInstantiableException) {
             return Result::fail();

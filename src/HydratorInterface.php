@@ -25,16 +25,13 @@ interface HydratorInterface
     /**
      * Creates an object and hydrates it with data.
      *
+     * @template T of object
      * @param class-string<T> $class The class name to create.
      * @param mixed[]|DataInterface $data Data to hydrate an object with.
      *
      * @throws EnumException If the class is an enum.
      * @throws NonInstantiableException
-     * @return object Created and hydrated object.
-     *
-     * @phpstan-template T of object
-     * @param class-string<T> $class
-     * @return T
+     * @return T Created and hydrated object.
      */
     public function create(string $class, array|DataInterface $data = []): object;
 }
