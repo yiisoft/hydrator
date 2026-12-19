@@ -1,15 +1,15 @@
 # Yii Hydrator Change Log
 
-## 1.6.4 under development
+## 1.7.0 December 19, 2026
 
-- Enh #142: Add PHP 8.6 support (@dyaskur)
-- Chg #141: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Chg #131: Deprecate the `..` range syntax in the `characters` parameter of `Trim`, `LeftTrim` and `RightTrim`
   attributes (@vjik)
+- Chg #141: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #117: Explicitly import functions and constants in "use" section (@mspirkov)
 - Enh #131: Add `multibyte` and `encoding` parameters to `Trim`, `LeftTrim`, `RightTrim` and `ToArrayOfStrings`
   attributes and their resolvers (@vjik)
-- Enh #117: Explicitly import functions and constants in "use" section (@mspirkov)
 - Enh #132: Exclude development files from the distribution archive (@vjik)
+- Enh #142: Add PHP 8.6 support (@dyaskur)
 - Bug #139: Add `EnumException` and throw it in `Hydrator::create()` when an enum is passed, which also prevents
   `HydratorTypeCaster` from hydrating enums from array input (@viktorprogger, @vjik)
 
