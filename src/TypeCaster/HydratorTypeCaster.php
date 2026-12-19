@@ -57,9 +57,6 @@ final class HydratorTypeCaster implements TypeCasterInterface
             return Result::fail();
         }
 
-        /**
-         * @var class-string $class
-         */
         $class = $type->getName();
 
         try {
