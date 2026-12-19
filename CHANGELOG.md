@@ -1,5 +1,9 @@
 # Yii Hydrator Change Log
 
+## 1.7.1 under development
+
+- no changes in this release.
+
 ## 1.7.0 December 19, 2026
 
 - Chg #131: Deprecate the `..` range syntax in the `characters` parameter of `Trim`, `LeftTrim` and `RightTrim`
